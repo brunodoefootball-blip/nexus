@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NEXUS Digital - Soluções digitais premium, web design, desenvolvimento de alta performance e estratégias de SEO para escalar seu negócio.">
+    <meta name="keywords" content="web design, desenvolvimento web, ui ux design, seo, performance, agência digital, premium, 3d design">
+    <meta name="author" content="NEXUS Digital">
+    <meta name="theme-color" content="#050505">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nexus.digital/">
+    <meta property="og:title" content="NEXUS | Soluções Digitais Premium">
+    <meta property="og:description" content="Transformamos visões em impérios digitais. Design de elite e tecnologia de ponta.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1200&auto=format&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nexus.digital/">
+    <meta property="twitter:title" content="NEXUS | Soluções Digitais Premium">
+    <meta property="twitter:description" content="Transformamos visões em impérios digitais. Design de elite e tecnologia de ponta.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=1200&auto=format&fit=crop">
+
+    <title>NEXUS | Soluções Digitais Premium</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        light: '#f5f5f7',
+                        accent: '#3b82f6',
+                        glass: 'rgba(255, 255, 255, 0.03)',
+                        'glass-strong': 'rgba(255, 255, 255, 0.08)',
+                        'glass-border': 'rgba(255, 255, 255, 0.08)',
+                    },
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        tightest: '-0.05em',
+                        widest: '0.2em',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'hero-glow': 'conic-gradient(from 180deg at 50% 50%, #2a8af6 0deg, #a853ba 180deg, #e92a67 360deg)',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 15s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --cursor-size: 20px;
+        }
+
+        body {
+            background-color: #050505;
+            color: #f5f5f7;
+            overflow-x: hidden;
+            cursor: default; /* Custom cursor implementation could go here */
+        }
+        
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-panel-hover:hover {
+            background: var(--glass-strong);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-glow-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Utility for hiding scrollbar in marquee */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-white selection:text-black">
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-black/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 flex flex-col items-center justify-center opacity-0 pointer-events-none">
+        <button id="close-menu" class="absolute top-6 right-6 text-white p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <nav class="flex flex-col gap-8 text-center">
+            <a href="#diferenciais" class="mobile-link text-3xl font-display font-bold text-white hover:text-gray-300 transition-colors">Diferenciais</a>
+            <a href="#servicos" class="mobile-link text-3xl font-display font-bold text-white hover:text-gray-300 transition-colors">Serviços</a>
+            <a href="#depoimentos" class="mobile-link text-3xl font-display font-bold text-white hover:text-gray-300 transition-colors">Cases</a>
+            <a href="#contato" class="mobile-link text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Começar Agora</a>
+        </nav>
+    </div>
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 transition-all duration-500" id="header">
+        <div class="absolute inset-0 bg-black/0 backdrop-blur-[0px] transition-all duration-500 border-b border-white/0" id="header-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative z-10">
+            <a href="#" class="font-display font-bold text-2xl tracking-tightest text-white flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <span class="text-black text-xs font-bold">N</span>
+                </div>
+                NEXUS
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-10 text-sm font-medium text-gray-400">
+                <a href="#diferenciais" class="hover:text-white transition-colors relative group">
+                    Diferenciais
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#servicos" class="hover:text-white transition-colors relative group">
+                    Serviços
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#depoimentos" class="hover:text-white transition-colors relative group">
+                    Cases
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-white transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contato" class="px-6 py-3 bg-white text-black text-sm font-bold rounded-full hover:bg-gray-200 transition-all transform hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    Iniciar Projeto
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="open-menu" class="md:hidden text-white p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2070&auto=format&fit=crop" alt="Abstract 3D Background" class="w-full h-full object-cover opacity-20 scale-105 animate-pulse-slow">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/80 to-[#050505]"></div>
+            <div class="hero-glow-bg top-1/4 left-1/4 animate-spin-slow opacity-30"></div>
+            <div class="hero-glow-bg bottom-1/4 right-1/4 animate-spin-slow opacity-20" style="animation-direction: reverse; background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, rgba(0,0,0,0) 70%);"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-6 text-center flex flex-col items-center">
+            <div class="hero-element opacity-0 translate-y-10 mb-8">
+                <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-xs font-medium tracking-widest uppercase text-gray-300">Agência Premium 2026</span>
+                </div>
+            </div>
+            
+            <h1 class="hero-element opacity-0 translate-y-10 font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-tightest leading-[1.0] mb-8 text-white">
+                Impérios <br>
+                <span class="text-gradient">Digitais.</span>
+            </h1>
+            
+            <p class="hero-element opacity-0 translate-y-10 text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                Design de elite, desenvolvimento inteligente e estratégias de SEO que dominam o mercado. A fusão perfeita entre estética e performance para quem não aceita o segundo lugar.
+            </p>
+            
+            <div class="hero-element opacity-0 translate-y-10 flex flex-col sm:flex-row items-center justify-center gap-6 w-full sm:w-auto">
+                <a href="#contato" class="w-full sm:w-auto px-8 py-4 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition-all transform hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] flex items-center justify-center gap-2">
+                    Solicitar Proposta
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                    </svg>
+                </a>
+                <a href="#servicos" class="w-full sm:w-auto px-8 py-4 glass-panel text-white font-medium rounded-full hover:bg-white/10 transition-all flex items-center justify-center gap-2 group">
+                    Explorar Serviços
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4 group-hover:translate-y-1 transition-transform">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Stats Section -->
+    <section class="py-20 border-y border-white/5 bg-white/[0.02] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div class="stat-item opacity-0 translate-y-10">
+                    <div class="font-display text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        +<span class="counter" data-target="150">0</span>
+                    </div>
+                    <p class="text-sm text-gray-500 uppercase tracking-widest">Projetos Entregues</p>
+                </div>
+                <div class="stat-item opacity-0 translate-y-10">
+                    <div class="font-display text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="98">0</span>%
+                    </div>
+                    <p class="text-sm text-gray-500 uppercase tracking-widest">Satisfação</p>
+                </div>
+                <div class="stat-item opacity-0 translate-y-10">
+                    <div class="font-display text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="24">0</span>/7
+                    </div>
+                    <p class="text-sm text-gray-500 uppercase tracking-widest">Suporte IA</p>
+                </div>
+                <div class="stat-item opacity-0 translate-y-10">
+                    <div class="font-display text-4xl md:text-5xl font-bold text-white mb-2 flex justify-center items-baseline">
+                        <span class="counter" data-target="10">0</span>x
+                    </div>
+                    <p class="text-sm text-gray-500 uppercase tracking-widest">ROI Médio</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="py-8 bg-black overflow-hidden relative border-b border-white/5">
+        <div class="marquee-container max-w-full relative">
+            <div class="flex gap-20 items-center whitespace-nowrap animate-marquee" id="marquee-content">
+                <span class="text-xl font-display font-bold text-white/20 uppercase tracking-widest">Strategy</span>
+                <span class="text-xl font-display font-bold text-white/20 uppercase tracking-widest">Design</span>
+                <span class="text-xl font-display font-bold text-white/20 uppercase tracking-widest">Development</span>
+                <span class="text-xl font-display font-bold text-white/20 uppercase tracking-widest">Innovation</span>
+                <span class="text-xl font-display font-bold text-white/20 uppercase tracking-widest">Performance</span>
+                <span class="text-xl font-display font-bold text-white/20 uppercase tracking-widest">AI Solutions</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Differentials (Bento Grid) -->
+    <section id="diferenciais" class="py-32 px-6 relative">
+        <div class="absolute top-1/3 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-24 md:text-center max-w-3xl mx-auto">
+                <h2 class="section-title opacity-0 translate-y-10 font-display text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Por que somos a <br> <span class="text-gray-600">exceção?</span>
+                </h2>
+                <p class="section-subtitle opacity-0 translate-y-10 text-gray-400 text-lg font-light">
+                    Em um mar de mesmice, entregamos excelência. Nossa stack tecnológica e metodologia de design são calibradas para resultados exponenciais.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px]">
+                <!-- Card 1: Performance (Large) -->
+                <div class="bento-card opacity-0 translate-y-10 md:col-span-2 glass-panel glass-panel-hover rounded-3xl p-10 relative overflow-hidden group transition-all duration-500">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl -mr-20 -mt-20 transition-all group-hover:bg-blue-500/20"></div>
+                    <div class="relative z-10 h-full flex flex-col justify-between">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-3xl font-bold mb-3 text-white">Performance Extrema</h3>
+                            <p class="text-gray-400 leading-relaxed max-w-md">Core Web Vitals otimizados. Seus projetos carregam em milissegundos, garantindo retenção máxima e preferência nos algoritmos de busca.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: 3D Design -->
+                <div class="bento-card opacity-0 translate-y-10 glass-panel glass-panel-hover rounded-3xl p-8 relative overflow-hidden group transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="3D Elements" class="absolute inset-0 w-full h-full object-cover opacity-50 transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1">
+                    <div class="relative z-20 h-full flex flex-col justify-end">
+                        <h3 class="font-display text-2xl font-bold mb-2 text-white">Design 3D</h3>
+                        <p class="text-gray-300 text-sm">Elementos imersivos que elevam a percepção de valor da marca.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: AI -->
+                <div class="bento-card opacity-0 translate-y-10 glass-panel glass-panel-hover rounded-3xl p-10 relative overflow-hidden group transition-all duration-500">
+                    <div class="relative z-10 h-full flex flex-col justify-between">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold mb-2 text-white">IA Integrada</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Automação inteligente e atendimento 24h para escalar seu negócio sem aumentar a equipe.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: SEO (Large) -->
+                <div class="bento-card opacity-0 translate-y-10 md:col-span-2 glass-panel glass-panel-hover rounded-3xl p-10 relative overflow-hidden group transition-all duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative z-10 h-full flex flex-col justify-between">
+                        <div class="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-white">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-3xl font-bold mb-3 text-white">SEO Avançado</h3>
+                            <p class="text-gray-400 leading-relaxed max-w-md">Não basta ser bonito, tem que ser encontrado. Estrutura de dados semântica e otimização técnica para dominar o Google.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-32 bg-white/[0.02] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-24">
+                <span class="text-accent text-sm font-bold tracking-widest uppercase mb-2 block">Nossas Soluções</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Expertise de ponta a ponta</h2>
+            </div>
+
+            <!-- Service 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32 group">
+                <div class="order-2 lg:order-1 opacity-0 translate-x-[-50px] service-content">
+                    <h3 class="font-display text-3xl md:text-4xl font-bold mb-6 text-white group-hover:text-blue-400 transition-colors">Websites & Plataformas</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Desenvolvemos ecossistemas digitais robustos. Do institucional ao e-commerce complexo, cada linha de código é pensada para escalabilidade, segurança e conversão.
+                    </p>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_10px_#3b82f6]"></span>
+                            Landing Pages de Alta Conversão
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_10px_#3b82f6]"></span>
+                            Dashboards Administrativos
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-blue-500 rounded-full shadow-[0_0_10px_#3b82f6]"></span>
+                            PWAs (Progressive Web Apps)
+                        </li>
+                    </ul>
+                    <div class="mt-8">
+                        <a href="#contato" class="text-white font-medium border-b border-white/30 pb-1 hover:border-white transition-colors inline-flex items-center gap-2">
+                            Saiba mais
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 opacity-0 translate-x-[50px] service-image h-[400px] md:h-[500px] rounded-3xl overflow-hidden relative border border-white/10">
+                    <div class="absolute inset-0 bg-blue-500/10 mix-blend-overlay z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop" alt="Web Development" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center group">
+                <div class="opacity-0 translate-x-[-50px] service-image h-[400px] md:h-[500px] rounded-3xl overflow-hidden relative border border-white/10">
+                    <div class="absolute inset-0 bg-purple-500/10 mix-blend-overlay z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=2070&auto=format&fit=crop" alt="UI/UX Design" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="opacity-0 translate-x-[50px] service-content">
+                    <h3 class="font-display text-3xl md:text-4xl font-bold mb-6 text-white group-hover:text-purple-400 transition-colors">UI/UX Design Estratégico</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                        Design que funciona. Criamos interfaces intuitivas baseadas em dados e comportamento do usuário, garantindo uma experiência fluida, memorável e lucrativa.
+                    </p>
+                    <ul class="space-y-4 text-gray-300">
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_10px_#a855f7]"></span>
+                            Prototipagem de Alta Fidelidade
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_10px_#a855f7]"></span>
+                            Design Systems Escaláveis
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 bg-purple-500 rounded-full shadow-[0_0_10px_#a855f7]"></span>
+                            Pesquisa de Usuário & Testes A/B
+                        </li>
+                    </ul>
+                    <div class="mt-8">
+                        <a href="#contato" class="text-white font-medium border-b border-white/30 pb-1 hover:border-white transition-colors inline-flex items-center gap-2">
+                            Saiba mais
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="depoimentos" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">Resultados que <span class="text-gray-500">falam</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Não confie apenas na nossa palavra. Veja o impacto que geramos para líderes de mercado.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-panel p-10 rounded-3xl opacity-0 translate-y-10 testimonial-card hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex gap-1 mb-6 text-yellow-500">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-300 text-lg italic mb-8 leading-relaxed">"A NEXUS transformou completamente nossa presença digital. O novo site não é apenas bonito, é uma máquina de vendas. O ROI foi imediato."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-700 rounded-full overflow-hidden border border-white/10">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Carlos Mendes</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">CEO, TechFlow</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-panel p-10 rounded-3xl opacity-0 translate-y-10 testimonial-card hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex gap-1 mb-6 text-yellow-500">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-300 text-lg italic mb-8 leading-relaxed">"Profissionalismo do início ao fim. A equipe entendeu nossa essência e traduziu isso em um design minimalista e sofisticado. Recomendo de olhos fechados."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-700 rounded-full overflow-hidden border border-white/10">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Ana Silva</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Diretora, Studio A</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass-panel p-10 rounded-3xl opacity-0 translate-y-10 testimonial-card hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex gap-1 mb-6 text-yellow-500">
+                        ★★★★★
+                    </div>
+                    <p class="text-gray-300 text-lg italic mb-8 leading-relaxed">"A velocidade de entrega e a qualidade do código nos surpreenderam. Nosso app roda liso e a interface é elogiada por todos os usuários."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-700 rounded-full overflow-hidden border border-white/10">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white">Ricardo Gomes</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider font-medium">Founder, StartUp X</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contato" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-blue-900/10 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="font-display text-5xl md:text-7xl font-bold text-white mb-8 tracking-tight">Pronto para <br> <span class="text-gradient-accent">escalar seu negócio?</span></h2>
+            <p class="text-xl text-gray-400 mb-12 font-light max-w-2xl mx-auto">Não deixe sua marca estagnada no passado. Vamos construir o futuro da sua empresa hoje.</p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="https://wa.me/" target="_blank" class="w-full sm:w-auto px-10 py-5 bg-white text-black text-lg font-bold rounded-full hover:bg-gray-200 transition-all transform hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                    Agendar Consultoria Gratuita
+                </a>
+            </div>
+            <p class="mt-6 text-sm text-gray-600">Vagas limitadas para novos projetos este mês.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-black pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-2">
+                    <a href="#" class="font-display font-bold text-3xl tracking-tightest text-white block mb-6">NEXUS</a>
+                    <p class="text-gray-500 text-sm max-w-xs leading-relaxed">
+                        Agência digital premium focada em resultados. Design, tecnologia e estratégia para marcas que lideram.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-6">Menu</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a></li>
+                        <li><a href="#servicos" class="hover:text-white transition-colors">Serviços</a></li>
+                        <li><a href="#depoimentos" class="hover:text-white transition-colors">Cases</a></li>
+                        <li><a href="#contato" class="hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6">Social</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2">Instagram <span class="text-[10px] opacity-50">↗</span></a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2">LinkedIn <span class="text-[10px] opacity-50">↗</span></a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2">Behance <span class="text-[10px] opacity-50">↗</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-gray-600 text-xs">
+                    &copy; 2026 NEXUS Digital. Todos os direitos reservados.
+                </div>
+                <div class="flex gap-6 text-xs text-gray-600">
+                    <a href="#" class="hover:text-gray-400 transition-colors">Termos</a>
+                    <a href="#" class="hover:text-gray-400 transition-colors">Privacidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('open-menu');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('opacity-0');
+            if (isOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Hero Animations
+        const tl = gsap.timeline();
+        
+        tl.to(".hero-element", {
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            stagger: 0.15,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        // Number Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            
+            ScrollTrigger.create({
+                trigger: counter,
+                start: "top 85%",
+                once: true,
+                onEnter: () => {
+                    gsap.to(counter, {
+                        innerHTML: target,
+                        duration: 2,
+                        snap: { innerHTML: 1 },
+                        ease: "power2.out"
+                    });
+                }
+            });
+        });
+
+        // Stats Fade In
+        gsap.utils.toArray('.stat-item').forEach((item, i) => {
+            gsap.to(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 90%",
+                },
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: "power3.out"
+            });
+        });
+
+        // Marquee Animation (Infinite Loop)
+        const marqueeContent = document.getElementById('marquee-content');
+        // Duplicate content 4 times for seamless loop on large screens
+        marqueeContent.innerHTML += marqueeContent.innerHTML + marqueeContent.innerHTML + marqueeContent.innerHTML;
+        
+        gsap.to(marqueeContent, {
+            x: "-50%",
+            duration: 40,
+            ease: "none",
+            repeat: -1
+        });
+
+        // Section Titles Reveal
+        gsap.utils.toArray('.section-title, .section-subtitle').forEach(element => {
+            gsap.to(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: "power3.out"
+            });
+        });
+
+        // Bento Cards Reveal
+        gsap.utils.toArray('.bento-card').forEach((card, i) => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 90%",
+                },
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: "power3.out"
+            });
+        });
+
+        // Services Reveal
+        gsap.utils.toArray('.service-content, .service-image').forEach(element => {
+            gsap.to(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 80%",
+                },
+                x: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: "power3.out"
+            });
+        });
+
+        // Testimonials Reveal
+        gsap.utils.toArray('.testimonial-card').forEach((card, i) => {
+            gsap.to(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                },
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                delay: i * 0.1,
+                ease: "power3.out"
+            });
+        });
+
+        // Header Glass Effect on Scroll
+        const header = document.getElementById('header');
+        const headerBg = document.getElementById('header-bg');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                headerBg.classList.remove('bg-black/0', 'backdrop-blur-[0px]', 'border-white/0');
+                headerBg.classList.add('bg-black/80', 'backdrop-blur-md', 'border-white/5');
+                header.classList.add('py-0');
+            } else {
+                headerBg.classList.add('bg-black/0', 'backdrop-blur-[0px]', 'border-white/0');
+                headerBg.classList.remove('bg-black/80', 'backdrop-blur-md', 'border-white/5');
+                header.classList.remove('py-0');
+            }
+        });
+    </script>
+</body>
+</html>
